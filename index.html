@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health & Self-Care Assistant</title>
+    <meta name="description" content="Your personal AI health and self-care coach.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button id="new-chat-btn" class="primary-btn"><i class="fas fa-plus"></i> New Chat</button>
+                <button id="close-sidebar-btn" class="icon-btn mobile-only"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-history-list" id="chat-history-list">
+                <!-- Chat history items will be injected here -->
+            </div>
+            <div class="sidebar-footer">
+                <button id="tracker-btn" class="nav-btn"><i class="fas fa-chart-pie"></i> Wellness Tracker</button>
+                <button id="theme-toggle-btn" class="nav-btn"><i class="fas fa-moon"></i> Dark Mode</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-chat">
+            <header class="chat-header">
+                <button id="menu-btn" class="icon-btn"><i class="fas fa-bars"></i></button>
+                <h1 class="chat-title">Health Assistant</h1>
+                <div class="header-actions">
+                    <button id="mood-btn" class="outline-btn"><i class="fas fa-smile"></i> Mood Check</button>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chat-container">
+                <!-- Welcome Screen / Empty State -->
+                <div id="welcome-screen" class="welcome-screen">
+                    <div class="bot-avatar large"><i class="fas fa-heartbeat"></i></div>
+                    <h2>How can I help you today?</h2>
+                    
+                    <div class="quick-suggestions">
+                        <button class="suggestion-btn" data-query="How can I get better sleep?"><i class="fas fa-moon"></i> Better Sleep</button>
+                        <button class="suggestion-btn" data-query="What are some ways to reduce stress?"><i class="fas fa-leaf"></i> Reduce Stress</button>
+                        <button class="suggestion-btn" data-query="How much water should I drink daily?"><i class="fas fa-tint"></i> Drink More Water</button>
+                        <button class="suggestion-btn" data-query="Can you help me with anxiety?"><i class="fas fa-wind"></i> Anxiety Help</button>
+                        <button class="suggestion-btn" data-query="What is a good basic skin care routine?"><i class="fas fa-spa"></i> Skin Care</button>
+                        <button class="suggestion-btn" data-query="Suggest a simple workout plan for beginners."><i class="fas fa-dumbbell"></i> Workout Plan</button>
+                        <button class="suggestion-btn" data-query="What is a healthy morning routine?"><i class="fas fa-sun"></i> Morning Routine</button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages will go here -->
+                <div id="messages-wrapper" class="messages-wrapper hidden"></div>
+                
+                <!-- Typing Indicator -->
+                <div id="typing-indicator" class="typing-indicator hidden">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chat-form" class="chat-form">
+                    <textarea id="user-input" placeholder="Ask about health, wellness, or self-care..." rows="1" required></textarea>
+                    <button type="submit" id="send-btn" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </form>
+                <div class="disclaimer">This AI is for informational purposes only and does not replace professional medical advice.</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->    <!-- Wellness Tracker Modal -->
+    <div id="tracker-modal" class="modal hidden">
+        <div class="modal-content tracker-modal-content">
+            <div class="modal-header">
+                <h2>Wellness Tracker</h2>
+                <button class="close-modal-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="wellness-score-card">
+                    <h3>Overall Score</h3>
+                    <div class="score-circle" id="wellness-score-circle">
+                        <span id="wellness-score-value">0</span>
+                    </div>
+                    <p id="wellness-score-feedback" class="score-feedback">Track your habits to see your score.</p>
+                </div>
+                
+                <div class="habits-grid">
+                    <div class="habit-card">
+                        <i class="fas fa-tint habit-icon water"></i>
+                        <h4>Water</h4>
+                        <div class="habit-controls">
+                            <button class="icon-btn minus-btn" data-habit="water"><i class="fas fa-minus"></i></button>
+                            <span class="habit-val" id="val-water">0</span>
+                            <button class="icon-btn plus-btn" data-habit="water"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <small>Glasses (8 goal)</small>
+                    </div>
+                    <div class="habit-card">
+                        <i class="fas fa-bed habit-icon sleep"></i>
+                        <h4>Sleep</h4>
+                        <div class="habit-controls">
+                            <button class="icon-btn minus-btn" data-habit="sleep"><i class="fas fa-minus"></i></button>
+                            <span class="habit-val" id="val-sleep">0</span>
+                            <button class="icon-btn plus-btn" data-habit="sleep"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <small>Hours (8 goal)</small>
+                    </div>
+                    <div class="habit-card">
+                        <i class="fas fa-running habit-icon exercise"></i>
+                        <h4>Exercise</h4>
+                        <div class="habit-controls">
+                            <button class="icon-btn minus-btn" data-habit="exercise"><i class="fas fa-minus"></i></button>
+                            <span class="habit-val" id="val-exercise">0</span>
+                            <button class="icon-btn plus-btn" data-habit="exercise"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <small>Mins (30 goal)</small>
+                    </div>
+                    <div class="habit-card">
+                        <i class="fas fa-brain habit-icon meditate"></i>
+                        <h4>Meditation</h4>
+                        <div class="habit-controls">
+                            <button class="icon-btn minus-btn" data-habit="meditate"><i class="fas fa-minus"></i></button>
+                            <span class="habit-val" id="val-meditate">0</span>
+                            <button class="icon-btn plus-btn" data-habit="meditate"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <small>Mins (10 goal)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mood Check Modal -->
+    <div id="mood-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>How are you feeling?</h2>
+                <button class="close-modal-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="mood-buttons">
+                    <button class="mood-option-btn" data-mood="happy">
+                        <span class="mood-emoji">😊</span>
+                        Happy
+                    </button>
+                    <button class="mood-option-btn" data-mood="okay">
+                        <span class="mood-emoji">😐</span>
+                        Okay
+                    </button>
+                    <button class="mood-option-btn" data-mood="stressed">
+                        <span class="mood-emoji">😰</span>
+                        Stressed
+                    </button>
+                    <button class="mood-option-btn" data-mood="low">
+                        <span class="mood-emoji">😔</span>
+                        Low
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/storage.js"></script>
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/chat.js"></script>
+    <script type="module" src="js/tracker.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
